@@ -7,6 +7,10 @@
     {
       "source": "/home",
       "destination": "/CV-editor.html"
+    },
+    {
+      "source": "/template",
+      "destination": "/CV-Template.html"
     }
   ]
 }
