@@ -258,7 +258,7 @@ async function deleteTool(idx) {
 // Open CV page
 function openCVPage() {
     // Open the CV template page
-    window.location.href = 'CV-Template.html';
+    window.location.href = "https://cv-encryptor.vercel.app/CV-Template.html";
 }
 
 function openCryptoPopup() {
@@ -374,7 +374,7 @@ async function processCV() {
 
     status.textContent = "✅ Extraction terminée. CV mis à jour.";
     // optionally navigate to template (same tab)
-    window.location.href = "CV-Template.html";
+    window.location.href = "https://cv-encryptor.vercel.app/CV-Template.html";
 
   } catch (err) {
     console.error(err);
