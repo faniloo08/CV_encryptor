@@ -313,7 +313,7 @@ async function pdfFileToBase64Images(file, maxPages = 20, scale = 2) {
 
 // --- send images to backend (single request) ---
 async function sendImagesToBackend(imagesBase64, hints = "") {
-  const response = await fetch("http://localhost:3000/api/extract-images", {
+  const response = await fetch("https://cv-encryptor.onrender.com/api/extract-images", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ imagesBase64, hints })
