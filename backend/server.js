@@ -6,6 +6,11 @@ import cors from "cors";
 
 dotenv.config();
 const app = express();
+// Autoriser seulement ton frontend
+app.use(cors({
+  origin: 'https://cv-encryptor.vercel.app'
+}));
+
 app.use(cors());
 app.use(express.json({ limit: "50mb" })); // allow large base64 payloads
 
