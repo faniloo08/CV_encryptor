@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Éditeur de CV des profils</title>
     <link rel="stylesheet" href="./styles/style.css">
+    <link rel="icon" href="./assets/logo.ico">
+
     <style>
         
     </style>
@@ -26,6 +28,7 @@
                 <button class="tab" onclick="switchTab('experiences')">💼 Expériences</button>
                 <button class="tab" onclick="switchTab('formations')">🎓 Formations</button>
                 <button class="tab" onclick="switchTab('outils')">🛠️ Outils</button>
+                <button class="btn-secondary" onclick="openCryptoPopup()">🧠 Crypter avec l'IA</button>
             </div>
 
             <!-- Tab: Info Générale -->
@@ -114,12 +117,12 @@
                     <div class="items-list" id="tools-items"></div>
                 </div>
             </div>
+           
 
             <!-- View CV Section -->
             <div class="view-cv-section">
                 <h3>📄 Voir et Télécharger votre CV</h3>
                 <p>Une fois vos modifications terminées, visualisez et téléchargez votre CV en PDF</p>
-                <button class="btn-secondary" onclick="openCryptoPopup()">🧠 Crypter avec l'IA</button>
                 <button class="btn-view-cv" onclick="openCVPage()">👁️ Voir le CV Final</button>
             </div>
         </div>
@@ -129,25 +132,6 @@
     <div id="crypto-popup" class="popup-overlay">
         <div class="popup-box">
             <h2>🔐 Crypter avec l'IA</h2>
-            <!-- <p style="margin-bottom:10px;">
-                Veuillez copier ce prompt et le coller sur l'IA de votre choix (ChatGPT, Gemini, Claude...) avec le CV à crypter :
-            </p>
-            <textarea id="crypto-text" readonly>
-                Tu peux extraire les infos exactes sur ce CV et me les lister dans ce format ? :
-                à propos: "......" (le texte exact qu'il a mis)
-                Outils : Figma, SemRush, .. (liste simple)
-                Expériences:
-                [Titre] - [Entreprise] (dateDébut - dateFin)
-                . Mission 1
-                . Mission 2
-                ...
-                Formations:
-                [Diplôme/Certifications] - [Etablissement] (s'il y en a) (date)
-            </textarea>
-            <div class="popup-actions">
-                <button class="btn-secondary" onclick="copyCryptoText()">📋 Copier</button>
-                <button class="btn-primary" onclick="closeCryptoPopup()">❌ Fermer</button>
-            </div> -->
             <input type="file" id="cv-file" accept="application/pdf" style="margin-top:10px;" />
             <button class="btn-primary" onclick="processCV()">🤖 Extraire automatiquement</button>
 
