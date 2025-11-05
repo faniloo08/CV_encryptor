@@ -10,7 +10,7 @@
     },
     {
       "source": "/template",
-      "destination": "/CV-Template.html"
+      "destination": "/CV-template.html"
     }
   ]
 }
