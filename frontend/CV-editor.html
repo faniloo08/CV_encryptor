@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur de CV des profils</title>
+    <link rel="stylesheet" href="./styles/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✏️ Éditeur de CV</h1>
+            <p>Personnalisez votre CV Bnj Teammaker</p>
+        </div>
+
+        <div class="content">
+            <div id="success-message" class="success-message">
+                ✓ Modifications enregistrées avec succès !
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('info')">📋 Info Générale</button>
+                <button class="tab" onclick="switchTab('experiences')">💼 Expériences</button>
+                <button class="tab" onclick="switchTab('formations')">🎓 Formations</button>
+                <button class="tab" onclick="switchTab('outils')">🛠️ Outils</button>
+            </div>
+
+            <!-- Tab: Info Générale -->
+            <div id="tab-info" class="tab-content active">
+                <div class="form-section">
+                    <h3>Informations générales</h3>
+                    <div class="form-group">
+                        <label>Titre du CV</label>
+                        <input type="text" id="input-title" placeholder="Ex: GROWTH HACKER">
+                    </div>
+                    <div class="form-group">
+                        <label>Description / À propos</label>
+                        <textarea id="input-description" placeholder="Décrivez votre profil professionnel..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="updateGeneralInfo()">💾 Enregistrer</button>
+                </div>
+            </div>
+
+            <!-- Tab: Expériences -->
+            <div id="tab-experiences" class="tab-content">
+                <div class="form-section">
+                    <h3>Ajouter une expérience professionnelle</h3>
+                    <div class="form-group">
+                        <label>Poste</label>
+                        <input type="text" id="exp-title" placeholder="Ex: Assistante Marketing">
+                    </div>
+                    <div class="form-group">
+                        <label>Entreprise</label>
+                        <input type="text" id="exp-company" placeholder="Ex: TAB France">
+                    </div>
+                    <div class="form-group">
+                        <label>Période</label>
+                        <input type="text" id="exp-period" placeholder="Ex: Novembre 2024 - Aujourd'hui">
+                    </div>
+                    <div class="form-group">
+                        <label>Missions (une par ligne)</label>
+                        <textarea id="exp-missions" placeholder="Mission 1&#10;Mission 2&#10;Mission 3"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="addExperience()">➕ Ajouter l'expérience</button>
+                </div>
+
+                <div class="form-section">
+                    <h3>Expériences ajoutées</h3>
+                    <div class="items-list" id="experiences-items"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Formations -->
+            <div id="tab-formations" class="tab-content">
+                <div class="form-section">
+                    <h3>Ajouter une formation</h3>
+                    <div class="form-group">
+                        <label>Diplôme / Formation</label>
+                        <input type="text" id="form-title" placeholder="Ex: Master II en Gestion">
+                    </div>
+                    <div class="form-group">
+                        <label>Établissement</label>
+                        <input type="text" id="form-school" placeholder="Ex: Université d'Antananarivo">
+                    </div>
+                    <div class="form-group">
+                        <label>Année</label>
+                        <input type="text" id="form-year" placeholder="Ex: 2022">
+                    </div>
+                    <button class="btn-primary" onclick="addFormation()">➕ Ajouter la formation</button>
+                </div>
+
+                <div class="form-section">
+                    <h3>Formations ajoutées</h3>
+                    <div class="items-list" id="formations-items"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Outils -->
+            <div id="tab-outils" class="tab-content">
+                <div class="form-section">
+                    <h3>Ajouter un outil</h3>
+                    <div class="form-group">
+                        <label>Nom de l'outil</label>
+                        <input type="text" id="tool-name" placeholder="Ex: Mailchimp">
+                    </div>
+                    <button class="btn-primary" onclick="addTool()">➕ Ajouter l'outil</button>
+                </div>
+
+                <div class="form-section">
+                    <h3>Outils ajoutés</h3>
+                    <div class="items-list" id="tools-items"></div>
+                </div>
+            </div>
+
+            <!-- View CV Section -->
+            <div class="view-cv-section">
+                <h3>📄 Voir et Télécharger votre CV</h3>
+                <p>Une fois vos modifications terminées, visualisez et téléchargez votre CV en PDF</p>
+                <button class="btn-secondary" onclick="openCryptoPopup()">🧠 Crypter avec l'IA</button>
+                <button class="btn-view-cv" onclick="openCVPage()">👁️ Voir le CV Final</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Crypto Popup -->
+    <div id="crypto-popup" class="popup-overlay">
+        <div class="popup-box">
+            <h2>🔐 Crypter avec l'IA</h2>
+            <!-- <p style="margin-bottom:10px;">
+                Veuillez copier ce prompt et le coller sur l'IA de votre choix (ChatGPT, Gemini, Claude...) avec le CV à crypter :
+            </p>
+            <textarea id="crypto-text" readonly>
+                Tu peux extraire les infos exactes sur ce CV et me les lister dans ce format ? :
+                à propos: "......" (le texte exact qu'il a mis)
+                Outils : Figma, SemRush, .. (liste simple)
+                Expériences:
+                [Titre] - [Entreprise] (dateDébut - dateFin)
+                . Mission 1
+                . Mission 2
+                ...
+                Formations:
+                [Diplôme/Certifications] - [Etablissement] (s'il y en a) (date)
+            </textarea>
+            <div class="popup-actions">
+                <button class="btn-secondary" onclick="copyCryptoText()">📋 Copier</button>
+                <button class="btn-primary" onclick="closeCryptoPopup()">❌ Fermer</button>
+            </div> -->
+            <input type="file" id="cv-file" accept="application/pdf" style="margin-top:10px;" />
+            <button class="btn-primary" onclick="processCV()">🤖 Extraire automatiquement</button>
+
+            <p id="ocr-status" style="margin-top:10px;display:none;">📌 OCR en cours, veuillez patienter...</p>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+    <script src="./script/script.js"></script>
+</body>
+</html>

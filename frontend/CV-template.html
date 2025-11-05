@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Profil - Téléchargement</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="./styles/style2.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="action-bar">
+            <h2>📄 Votre CV Bnj Teammaker</h2>
+            <div class="buttons-group">
+                <button class="btn btn-edit" onclick="goToEditor()">
+                    ✏️ Modifier le CV
+                </button>
+                <button class="btn btn-print" onclick="window.print()">
+                    🖨️ Imprimer
+                </button>
+                <button class="btn btn-download" onclick="downloadPDF()">
+                    📥 Télécharger PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="cv-wrapper">
+            <div id="cv-content" class="cv-container">
+                <div class="cv-header">
+                    <img src="https://cdn.prod.website-files.com/63f68048171c386de3e8541b/67e52eccfd0ff87b28410988_BNJ_Logo%20Final_WEB-fit.png" alt="BNJ Logo" class="cv-logo">
+                    <div class="cv-title" id="cv-title">GROWTH HACKER</div>
+                    <div class="cv-description" id="cv-description"></div>
+                </div>
+
+                <div class="cv-content">
+                    <div class="cv-left">
+                        <div class="cv-section">
+                            <div class="cv-section-title">Formations</div>
+                            <div id="formations-list"></div>
+                        </div>
+
+                        <div class="cv-section">
+                            <div class="cv-section-title">Outils</div>
+                            <div class="tools-container" id="tools-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="cv-right">
+                        <div class="experiences-title">Expériences professionnelles</div>
+                        <div id="experiences-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script/script2.js">
+
+    </script>
+</body>
+</html>

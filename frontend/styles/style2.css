@@ -1,0 +1,310 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Glacial+Indifference:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Glacial Indifference', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.page-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.action-bar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.action-bar h2 {
+    color: #590293;
+    font-size: 24px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.buttons-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.btn-download {
+    background: #590293;
+    color: white;
+    box-shadow: 0 4px 15px rgba(89, 2, 147, 0.3);
+}
+
+.btn-download:hover {
+    background: #450272;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(89, 2, 147, 0.4);
+}
+
+.btn-edit {
+    background: #ffb840;
+    color: #000;
+    box-shadow: 0 4px 15px rgba(255, 184, 64, 0.3);
+}
+
+.btn-edit:hover {
+    background: #ffa920;
+    transform: translateY(-2px);
+}
+
+.btn-print {
+    background: #28a745;
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-print:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+/* CV Styles */
+.cv-wrapper {
+    background: white;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    margin: 0 auto;
+}
+
+.cv-container {
+    background: white;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    position: relative;
+}
+
+.cv-header {
+    padding: 40px 50px 30px;
+    /* border-bottom: 3px solid #590293; */
+}
+
+.cv-logo {
+    width: 60px;
+    margin-bottom: 20px;
+}
+
+.cv-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.cv-description {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #333;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.cv-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+}
+
+.cv-left {
+    padding: 30px 20px 30px 50px;
+    /* border-right: 3px solid #590293; */
+}
+
+.cv-right {
+    padding: 30px 50px 30px 30px;
+}
+
+.cv-section-title {
+    color: #590293;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.cv-section {
+    margin-bottom: 35px;
+}
+
+/* Formations */
+.formation-item {
+    margin-bottom: 20px;
+    font-size: 11px;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.formation-title {
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.formation-school {
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.formation-year {
+    color: #590293;
+    font-weight: bold;
+}
+
+/* Outils */
+.tools-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tool-tag {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.tool-tag.purple {
+    background: #c069ee;
+}
+
+.tool-tag.yellow {
+    background: #ffb840;
+    color: #000;
+}
+
+/* Expériences */
+.experiences-title {
+    color: #590293;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.experience-item {
+    margin-bottom: 25px;
+}
+
+.experience-header {
+    font-size: 11px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 5px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.experience-period {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 10px;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.experience-missions {
+    list-style: none;
+    padding-left: 0;
+}
+
+.experience-missions li {
+    font-size: 10px;
+    color: #333;
+    margin-bottom: 5px;
+    padding-left: 15px;
+    position: relative;
+    line-height: 1.5;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.experience-missions li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #590293;
+    font-weight: bold;
+}
+
+.loading {
+    text-align: center;
+    padding: 50px;
+    color: white;
+    font-size: 18px;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px;
+    border-left: 4px solid #dc3545;
+    font-family: 'Glacial Indifference', sans-serif;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    .action-bar {
+        display: none !important;
+    }
+    .page-container {
+        max-width: 100%;
+    }
+    .cv-wrapper {
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .cv-container {
+        width: 100%;
+        min-height: auto;
+    }
+    .cv-content {
+        grid-template-columns: 1fr;
+    }
+    .cv-left {
+        border-right: none;
+        border-bottom: 3px solid #590293;
+    }
+}
