@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/CV-editor.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/CV-editor.html"
+    }
+  ]
+}
