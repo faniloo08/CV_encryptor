@@ -181,12 +181,28 @@ textarea {
     font-size: 13px;
     font-weight: 600;
     transition: all 0.3s;
+   
 }
 
 .delete-btn:hover {
     background: #c82333;
 }
+.edit-btn {
+    background: green;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-right: 5px;
+}
 
+.edit-btn:hover {
+    background: green;
+}
 .item-card {
     background: white;
     padding: 15px;

@@ -129,6 +129,7 @@ function renderEditorLists() {
                     <strong>${exp.title}</strong>
                     <small>${exp.company} · ${exp.period}</small>
                 </div>
+                <button class="edit-btn" onclick="editExperience(${idx})">✏️ Modifier</button>
                 <button class="delete-btn" onclick="deleteExperience(${idx})">🗑️ Supprimer</button>
             </div>
         `).join('');
@@ -145,6 +146,7 @@ function renderEditorLists() {
                     <strong>${form.title}</strong>
                     <small>${form.school} · ${form.year}</small>
                 </div>
+                <button class="edit-btn" onclick="editFormation(${idx})">✏️ Modifier</button>
                 <button class="delete-btn" onclick="deleteFormation(${idx})">🗑️ Supprimer</button>
             </div>
         `).join('');
@@ -158,6 +160,7 @@ function renderEditorLists() {
         toolItems.innerHTML = cvData.tools.map((tool, idx) => `
             <div class="item-card">
                 <div class="item-card-content">${tool}</div>
+                <button class="edit-btn" onclick="editTool(${idx})">✏️ Modifier</button>
                 <button class="delete-btn" onclick="deleteTool(${idx})">🗑️ Supprimer</button>
             </div>
         `).join('');
@@ -199,6 +202,20 @@ async function addExperience() {
     }
 }
 
+// Edit expérience
+async function editExperience(index) {
+    const exp = cvData.experiences[index];
+
+    document.getElementById('exp-title').value = exp.title;
+    document.getElementById('exp-company').value = exp.company;
+    document.getElementById('exp-period').value = exp.period;
+    document.getElementById('exp-missions').value = exp.missions.join('\n');
+
+    cvData.experiences.splice(index, 1);
+    await saveData();
+    renderEditorLists();
+}
+
 // Delete experience
 async function deleteExperience(idx) {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette expérience ?')) {
@@ -225,6 +242,19 @@ async function addFormation() {
     }
 }
 
+// Edit formation
+async function editFormation(index) {
+    const form = cvData.formations[index];
+
+    document.getElementById('form-title').value = form.title;
+    document.getElementById('form-school').value = form.school;
+    document.getElementById('form-year').value = form.year;
+
+    cvData.formations.splice(index, 1);
+    await saveData();
+    renderEditorLists();
+}
+
 // Delete formation
 async function deleteFormation(idx) {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette formation ?')) {
@@ -246,6 +276,18 @@ async function addTool() {
     }
 }
 
+
+// Edit tool
+async function editTool(index) {
+    const tool = cvData.tools[index];
+
+    document.getElementById('tool-name').value = tool;
+
+    cvData.tools.splice(index, 1);
+    await saveData();
+    renderEditorLists();
+}
+
 // Delete tool
 async function deleteTool(idx) {
     if (confirm('Êtes-vous sûr de vouloir supprimer cet outil ?')) {
@@ -261,20 +303,25 @@ function openCVPage() {
     window.location.href = "https://cv-encryptor.vercel.app/template";
 }
 
-function openCryptoPopup() {
-    document.getElementById('crypto-popup').style.display = 'flex';
+function openCryptoPopup(e) {
+    // Empêche que le clic sur le bouton atteigne le document et ferme la popup
+    if (e && e.stopPropagation) e.stopPropagation();
+
+    const popup = document.getElementById('crypto-popup');
+    popup.style.display = 'flex';
 }
 
-function closeCryptoPopup() {
-    document.getElementById('crypto-popup').style.display = 'none';
-}
+// Fermer la popup si clic en dehors
+document.addEventListener("click", (event) => {
+    const popup = document.getElementById("crypto-popup");
+    const box = document.querySelector(".popup-box");
 
-function copyCryptoText() {
-    const textarea = document.getElementById('crypto-text');
-    textarea.select();
-    document.execCommand('copy');
-    alert('✅ Prompt copié !');
-}
+    if (popup.style.display === "flex" && !box.contains(event.target)) {
+        popup.style.display = "none";
+    }
+});
+
+
 
 
 // --- util: hash file for caching (simple) ---
@@ -382,7 +429,6 @@ async function processCV() {
     alert("Erreur: " + (err.message || err));
   }
 }
-
 
 
 // Initialize editor

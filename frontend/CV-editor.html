@@ -28,7 +28,7 @@
                 <button class="tab" onclick="switchTab('experiences')">💼 Expériences</button>
                 <button class="tab" onclick="switchTab('formations')">🎓 Formations</button>
                 <button class="tab" onclick="switchTab('outils')">🛠️ Outils</button>
-                <button class="btn-secondary" onclick="openCryptoPopup()">🧠 Crypter avec l'IA</button>
+                <button class="btn-secondary" onclick="openCryptoPopup(event)">🧠 Crypter avec l'IA</button>
             </div>
 
             <!-- Tab: Info Générale -->
@@ -130,7 +130,7 @@
 
     <!-- AI Crypto Popup -->
     <div id="crypto-popup" class="popup-overlay">
-        <div class="popup-box">
+        <div class="popup-box" onclick="event.stopPropagation()">
             <h2>🔐 Crypter avec l'IA</h2>
             <input type="file" id="cv-file" accept="application/pdf" style="margin-top:10px;" />
             <button class="btn-primary" onclick="processCV()">🤖 Extraire automatiquement</button>

@@ -19,6 +19,8 @@ if (!OPENROUTER_API_KEY_2) {
   console.warn("Missing OPENROUTER_API_KEY_2 in .env");
 }
 
+app.options('*', cors()); // autorise toutes les pré-requêtes
+
 app.post("/api/extract-images", async (req, res) => {
   try {
     const { imagesBase64, hints } = req.body;
