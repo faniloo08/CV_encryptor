@@ -114,5 +114,89 @@ ${hints ? "\nContexte/Aide: " + hints : ""}
   }
 });
 
+import multer from "multer";
+const upload = multer({ storage: multer.memoryStorage() });
+
+app.post("/api/extract-cv-upload", upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: "No file uploaded" });
+    }
+
+    // Convert buffer to base64
+    const base64File = req.file.buffer.toString("base64");
+    const hints = req.body.hints || "";
+
+    const systemPrompt = `
+Tu es un expert pour extraire les informations d'un CV (profil francophone).
+Analyse ce PDF et renvoie STRICTEMENT un JSON valide au format suivant :
+{
+  "title": "",
+  "description": "",
+  "experiences": [
+    { "title": "", "company": "", "period": "", "missions": ["", ""] }
+  ],
+  "formations": [
+    { "title": "", "school": "", "year": "" }
+  ],
+  "tools": [""]
+}
+Conserve l'ordre des expériences tel qu'elles apparaissent sur le CV (de haut en bas).
+Réponds UNIQUEMENT avec le JSON, sans explications.
+${hints ? "\nContexte/Aide: " + hints : ""}
+`.trim();
+
+    const body = {
+      model: "google/gemini-2.5-flash-lite",
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: systemPrompt },
+            {
+              type: "image_url",
+              image_url: {
+                url: `data:application/pdf;base64,${base64File}`
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${OPENROUTER_API_KEY_2}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+
+    const data = await resp.json();
+    if (data.error) {
+      console.error("OpenRouter error:", data);
+      return res.status(502).json({ error: "LLM provider error", details: data });
+    }
+
+    const textResponse = data.choices?.[0]?.message?.content;
+    if (!textResponse) {
+      return res.status(500).json({ error: "No LLM content" });
+    }
+
+    const match = textResponse.match(/\{[\s\S]*\}/);
+    if (!match) {
+      return res.status(500).json({ error: "No JSON found in LLM response", raw: textResponse });
+    }
+
+    const json = JSON.parse(match[0]);
+    return res.json({ data: json });
+
+  } catch (err) {
+    console.error("Server error:", err);
+    return res.status(500).json({ error: "Server failure", details: err.message || err });
+  }
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`✅ Server listening on https://cv-encryptor.onrender.com`));
