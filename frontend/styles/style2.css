@@ -100,16 +100,20 @@ body {
     margin: 0 auto;
 }
 
+/* styles/style2.css */
+
 .cv-container {
     background: white;
-    width: 210mm;
+    /* ANCIEN: width: 210mm; */
+    /* NOUVEAU: Laisser le navigateur gérer la largeur disponible pour l'impression/conversion */
+    width: 100%; /* IMPORTANT : Assurez-vous que l'élément prend 100% de la zone du navigateur */
     min-height: 297mm;
     margin: 0 auto;
     position: relative;
 }
 
 .cv-header {
-    padding: 40px 50px 30px;
+    padding: 30px 50px 30px;
     /* border-bottom: 3px solid #590293; */
 }
 
@@ -128,29 +132,49 @@ body {
 }
 
 .cv-description {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
     color: #333;
     font-family: 'Glacial Indifference', sans-serif;
 }
 
+/* styles/style2.css */
+
 .cv-content {
-    display: grid;
-    grid-template-columns: 280px 1fr;
+    display: flex;
+    /* ANCIEN: grid-template-columns: 280px 1fr; */
+    overflow: hidden; /* Ajout d'un clearfix pour les flottants */
 }
 
 .cv-left {
+    float: left; /* NOUVEAU: Utiliser float au lieu de flex */
+    width: 280px; /* Conserver la largeur fixe pour la colonne de gauche */
     padding: 30px 20px 30px 50px;
     /* border-right: 3px solid #590293; */
 }
 
 .cv-right {
+    overflow: hidden; /* NOUVEAU: Permet de prendre le reste de la largeur (100% - 280px) */
     padding: 30px 50px 30px 30px;
+}
+
+
+/* Empêche un saut de page entre le titre de section et son contenu ou au milieu de l'élément */
+.cv-section, #experiences-list > div {
+    break-inside: avoid;
+    page-break-inside: avoid; /* pour la compatibilité avec certains moteurs PDF/navigateurs */
+    page-break-after: avoid; /* Empêche un saut juste après l'élément, forçant le contenu suivant à rester avec lui */
+}
+
+#formations-list > div, #experiences-list > div {
+    /* Ceci est pour les *éléments individuels* dans la liste (une formation, une expérience) */
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .cv-section-title {
     color: #590293;
-    font-size: 16px;
+    font-size: 19px;
     font-weight: bold;
     margin-bottom: 15px;
     font-family: 'DM Sans', sans-serif;
@@ -163,7 +187,7 @@ body {
 /* Formations */
 .formation-item {
     margin-bottom: 20px;
-    font-size: 11px;
+    font-size: 12px;
     font-family: 'Glacial Indifference', sans-serif;
 }
 
@@ -213,7 +237,7 @@ body {
 /* Expériences */
 .experiences-title {
     color: #590293;
-    font-size: 16px;
+    font-size: 19px;
     font-weight: bold;
     margin-bottom: 20px;
     font-family: 'DM Sans', sans-serif;
@@ -224,7 +248,7 @@ body {
 }
 
 .experience-header {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     color: #000;
     margin-bottom: 5px;
@@ -244,7 +268,7 @@ body {
 }
 
 .experience-missions li {
-    font-size: 10px;
+    font-size: 12px;
     color: #333;
     margin-bottom: 5px;
     padding-left: 15px;
@@ -281,7 +305,7 @@ body {
 
 @media print {
     body {
-        background: white;
+        background: rgb(204, 139, 139);
         padding: 0;
     }
     .action-bar {
@@ -292,6 +316,41 @@ body {
     }
     .cv-wrapper {
         box-shadow: none;
+    }
+    /* Pour la conversion PDF (et l'impression), on utilise les flottants */
+    .cv-content {
+        display: block; /* Désactive Flexbox pour la pagination PDF */
+        overflow: hidden; 
+    }
+
+    .cv-left {
+        float: left; 
+        width: 280px; 
+    }
+
+    .cv-right {
+        overflow: hidden;
+    }
+    
+    .cv-header {
+    /* MODIFICATION ICI : Rendre la règle plus spécifique et explicite */
+        padding-top: 0 !important;      /* Élimine le 40px en haut */
+        padding-right: 50px !important; /* Garde la marge latérale droite */
+        padding-bottom: 30px !important;/* Garde la marge du bas */
+        padding-left: 50px !important;   /* Garde la marge latérale gauche */
+    }
+
+    /* Appliquer une marge top à toute section qui commence une nouvelle page. */
+    /* Ceci est un hack pour simuler le padding-top perdu après la première page. */
+    .cv-section, .experience-item {
+        /* page-break-before: auto; est la valeur par défaut */
+        margin-top: 5mm; /* Ajouter une petite marge en haut de l'élément s'il est au début d'une page */
+    }
+
+    /* Les options d'html2pdf.js gèrent généralement ça mieux que les hacks CSS, 
+       mais si le problème persiste, on peut cibler le contenu de la colonne de droite */
+    .cv-right > div {
+        padding-top: 5mm; /* Ajouter un padding à l'élément de la colonne de droite qui commence la page */
     }
 }
 
@@ -306,5 +365,51 @@ body {
     .cv-left {
         border-right: none;
         border-bottom: 3px solid #590293;
+    }
+}
+
+/* CSS pour améliorer la pagination PDF - À ajouter à la fin de style2.css */
+/* #cv-content * {
+    page-break-inside: avoid;
+    break-inside: avoid;
+} */
+
+/* Empêcher les coupures dans un titre ou en plein milieu d'un élément */
+.cv-section-title,
+.experiences-title {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+}
+
+/* Si un bloc est trop grand → autoriser une coupure intelligente */
+#experiences-list > div {
+    break-inside: avoid-page;
+}
+
+/* Le conteneur principal suit la vraie pagination */
+#cv-content {
+    page-break-inside: auto;
+}
+
+#formations-list > div {
+    break-inside: avoid-page;
+    /* page-break-inside: avoid;
+    margin-bottom: 4mm; optionnel : espacement régulier */
+}
+
+.cv-section {
+    break-inside: auto; /* autoriser la coupure si nécessaire */
+}
+
+@media print {
+    .cv-container { /* C'est votre id="cv-content" mais en classe/div */
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%; /* Assurez-vous qu'il prend toute la largeur disponible */
+    }
+    /* Cachez la barre d'action sur le PDF */
+    .action-bar {
+        display: none;
     }
 }

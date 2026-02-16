@@ -132,40 +132,52 @@ function renderCV() {
     `).join('');
 }
 
-// Download as PDF
-function downloadPDF() {
-    const element = document.getElementById('cv-content');
-    const opt = {
-        margin: 0,
-        filename: 'CV_Bnj_Profil.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { 
-            scale: 2,
-            useCORS: true,
-            letterRendering: true
-        },
-        jsPDF: { 
-            unit: 'mm', 
-            format: 'a4', 
-            orientation: 'portrait' 
-        }
-    };
-
-    // Show loading indicator
+async function downloadPDF(event) {
     const btn = event.target;
     const originalText = btn.innerHTML;
+
+    // Loader + block clics
     btn.innerHTML = '⏳ Génération du PDF...';
     btn.disabled = true;
 
-    html2pdf().set(opt).from(element).save().then(() => {
+    try {
+        const element = document.getElementById('cv-content');
+        // 1. Ciblez l'élément à modifier
+        const cvHeader = document.querySelector('.cv-header');
+
+        const options = {
+            // AJUSTEMENT DE MARGE : Marge gauche augmentée pour centrage
+            margin: [17, 7, 12, 7], // Augmenter la marge top (20mm)
+            filename: 'CV_Bnj_Profil.pdf',
+            image: { type: 'jpeg', quality: 1.0 },
+            html2canvas: { scale: 3, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['css'] } // 'css' est généralement plus fiable que ['css', 'legacy']
+        };
+
+        // Démarre la génération PDF
+        await html2pdf().from(element).set(options).save();
+
+        //FORCEZ la suppression du padding-top via style JavaScript (Syntaxe CamelCase)
+        // Ceci écrase le padding-top de 40px pour la capture PDF.
+        cvHeader.style.paddingTop = '0px !important';
+
+        // Succès ✅
+        btn.innerHTML = '✅ PDF téléchargé !';
+
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 2000);
+
+    } catch (err) {
+        console.error('Erreur génération PDF :', err);
+
+        alert('❌ Erreur lors de la génération du PDF. Veuillez réessayer.');
+
         btn.innerHTML = originalText;
         btn.disabled = false;
-    }).catch(err => {
-        console.error('Error generating PDF:', err);
-        alert('Erreur lors de la génération du PDF. Veuillez réessayer.');
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-    });
+    }
 }
 
 // Go back to editor

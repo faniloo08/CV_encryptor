@@ -70,7 +70,8 @@ ${hints ? "\nContexte/Aide: " + hints : ""}
           role: "user",
           content: contentArray
         }
-      ]
+      ],
+      max_tokens: 4000
     };
 
     // Send request to OpenRouter
@@ -161,7 +162,8 @@ ${hints ? "\nContexte/Aide: " + hints : ""}
             }
           ]
         }
-      ]
+      ],
+      max_tokens: 4000
     };
 
     const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {

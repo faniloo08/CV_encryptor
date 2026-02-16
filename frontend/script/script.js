@@ -88,6 +88,10 @@ let cvData = {
     ]
 };
 
+let editingexp = false;
+let editingtool = false;
+let editingform = false;
+
 // Load data from localStorage
 function init() {
     const stored = localStorage.getItem('cv-data');
@@ -194,6 +198,8 @@ async function addExperience() {
         cvData.experiences.unshift({title, company, period, missions});
         await saveData();
         renderEditorLists();
+
+        editingexp = false; // ✅ Fin édition
         
         document.getElementById('exp-title').value = '';
         document.getElementById('exp-company').value = '';
@@ -204,6 +210,14 @@ async function addExperience() {
 
 // Edit expérience
 async function editExperience(index) {
+
+    if (editingexp) {
+        alert("Vous avez déjà une modification en cours !");
+        return;
+    }
+
+    editingexp = true; // ✅ Active lock édition
+
     const exp = cvData.experiences[index];
 
     document.getElementById('exp-title').value = exp.title;
@@ -211,10 +225,12 @@ async function editExperience(index) {
     document.getElementById('exp-period').value = exp.period;
     document.getElementById('exp-missions').value = exp.missions.join('\n');
 
+    // ⚠️ Utilisateur doit RE-enregistrer pour valider
     cvData.experiences.splice(index, 1);
     await saveData();
     renderEditorLists();
 }
+
 
 // Delete experience
 async function deleteExperience(idx) {
@@ -235,6 +251,8 @@ async function addFormation() {
         cvData.formations.unshift({title, school, year});
         await saveData();
         renderEditorLists();
+
+        editingform = false; // ✅ Fin édition
         
         document.getElementById('form-title').value = '';
         document.getElementById('form-school').value = '';
@@ -244,6 +262,13 @@ async function addFormation() {
 
 // Edit formation
 async function editFormation(index) {
+    if (editingform) {
+        alert("Vous avez déjà une modification en cours !");
+        return;
+    }
+
+    editingform = true; // ✅ Active lock édition
+
     const form = cvData.formations[index];
 
     document.getElementById('form-title').value = form.title;
@@ -272,6 +297,9 @@ async function addTool() {
         cvData.tools.push(name);
         await saveData();
         renderEditorLists();
+
+        editingtool = false; // ✅ Fin édition
+
         document.getElementById('tool-name').value = '';
     }
 }
@@ -279,6 +307,12 @@ async function addTool() {
 
 // Edit tool
 async function editTool(index) {
+    if (editingtool) {
+        alert("Vous avez déjà une modification en cours !");
+        return;
+    }
+
+    editingtool = true; // ✅ Active lock édition
     const tool = cvData.tools[index];
 
     document.getElementById('tool-name').value = tool;
@@ -300,7 +334,7 @@ async function deleteTool(idx) {
 // Open CV page
 function openCVPage() {
     // Open the CV template page
-    window.location.href = "https://cv-encryptor.vercel.app/template";
+    window.location.href = "CV-template.html";
 }
 
 function openCryptoPopup(e) {
