@@ -33,6 +33,10 @@ app.post("/api/extract-images", async (req, res) => {
 Tu es un expert pour extraire les informations d'un CV (profil francophone). 
 Analyse l'ensemble des images (pages du CV) et renvoie STRICTEMENT un JSON valide au format suivant :
 {
+  "firstName": "",
+  "lastName": "",
+  "email": "",
+  "phone": "",
   "title": "",
   "description": "",
   "experiences": [
@@ -132,6 +136,10 @@ app.post("/api/extract-cv-upload", upload.single("file"), async (req, res) => {
 Tu es un expert pour extraire les informations d'un CV (profil francophone).
 Analyse ce PDF et renvoie STRICTEMENT un JSON valide au format suivant :
 {
+  "firstName": "",
+  "lastName": "",
+  "email": "",
+  "phone": "",
   "title": "",
   "description": "",
   "experiences": [
